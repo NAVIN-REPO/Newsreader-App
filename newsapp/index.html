@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="user-avatar" id="user-avatar">
+                        <img src="https://via.placeholder.com/40x40/1e90ff/ffffff?text=U" alt="User" id="avatar-img">
+                        <span class="avatar-fallback" id="avatar-fallback">U</span>
+                    </div>
+                    <div class="user-dropdown" id="user-dropdown" style="display:none;">
+                        <div class="dropdown-header">
+                            <div class="dropdown-user-info">
+                                <div class="dropdown-avatar">
+                                    <img src="https://via.placeholder.com/40x40/1e90ff/ffffff?text=U" alt="User" id="dropdown-avatar-img">
+                                    <span class="avatar-fallback" id="dropdown-avatar-fallback">U</span>
+                                </div>
+                                <div class="dropdown-user-details">
+                                    <div class="dropdown-user-name">User Name</div>
+                                    <div class="dropdown-user-email">user@example.com</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-options">
+                            <div class="dropdown-option" id="manage-account">
+                                <span class="option-icon">⚙️</span>
+                                Manage your account
+                            </div>
+                            <div class="dropdown-option" id="add-account">
+                                <span class="option-icon">➕</span>
+                                Add another account
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-option" id="sign-out">
+                                <span class="option-icon">🚪</span>
+                                Sign out
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="sidebar-close">&times;</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><button id="nav-home" class="sidebar-btn"><span class="icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M9 21V9h6v12"/></svg></span><span class="label">Home</span></button></li>
+                <li><button id="nav-premium" class="sidebar-btn"><span class="icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 9v.906a2.25 2.25 0 0 1-1.183 1.981l-6.478 3.488M2.25 9v.906a2.25 2.25 0 0 0 1.183 1.981l6.478 3.488m8.839 2.51-4.66-2.51m0 0-1.023-.55a2.25 2.25 0 0 0-2.134 0l-1.022.55m0 0-4.661 2.51m16.5 1.615a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V8.844a2.25 2.25 0 0 1 1.183-1.981l7.5-4.039a2.25 2.25 0 0 1 2.134 0l7.5 4.039a2.25 2.25 0 0 1 1.183 1.98V19.5Z" /></svg></span><span class="label">Premium</span></button></li>
+                <li><button id="nav-post" class="sidebar-btn"><span class="icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></span><span class="label">Post</span></button></li>
+                <li><button id="nav-story" class="sidebar-btn"><span class="icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span><span class="label">Story</span></button></li>
+                <li><button id="nav-message" class="sidebar-btn"><span class="icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="label">Message</span></button></li>
+                <li><button id="nav-notifications" class="sidebar-btn"><span class="icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5"/></svg></span><span class="label">Notifications</span></button></li>
+                <li><button id="nav-profile" class="sidebar-btn"><span class="icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1a8 8 0 0 1 16 0v1"/></svg></span><span class="label">Profile</span></button></li>
+                <li><button id="nav-more" class="sidebar-btn"><span class="icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><span class="label">More</span></button></li>
+            </ul>
+        </aside>
+        <div class="overlay" id="nav-overlay"></div>
+        <!-- Main Feed -->
+        <main class="feed">
+            <div id="spa-content">
+                <section id="section-home" class="spa-section">
+                  <div class="tech-news-container">
+                    <!-- Header -->
+                    <div class="tech-news-header">
+                      <h1>Tech News Aggregator</h1>
+                      <p>Stay updated with the latest in technology across multiple sources</p>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="tech-controls">
+                      <div class="control-group">
+                        <label for="tech-category">Technology Categories:</label>
+                        <div class="multi-select-container">
+                          <div class="selected-categories" id="selected-categories">
+                            <span class="placeholder">Select categories...</span>
+                          </div>
+                          <div class="category-dropdown" id="category-dropdown" style="display: none;">
+                            <div class="category-option" data-value="ai">
+                              <input type="checkbox" id="ai-checkbox">
+                              <label for="ai-checkbox">Artificial Intelligence</label>
+                            </div>
+                            <div class="category-option" data-value="blockchain">
+                              <input type="checkbox" id="blockchain-checkbox">
+                              <label for="blockchain-checkbox">Blockchain & Crypto</label>
+                            </div>
+                            <div class="category-option" data-value="cloud">
+                              <input type="checkbox" id="cloud-checkbox">
+                              <label for="cloud-checkbox">Cloud Computing</label>
+                            </div>
+                            <div class="category-option" data-value="cybersecurity">
+                              <input type="checkbox" id="cybersecurity-checkbox">
+                              <label for="cybersecurity-checkbox">Cybersecurity</label>
+                            </div>
+                            <div class="category-option" data-value="iot">
+                              <input type="checkbox" id="iot-checkbox">
+                              <label for="iot-checkbox">Internet of Things</label>
+                            </div>
+                            <div class="category-option" data-value="machine-learning">
+                              <input type="checkbox" id="machine-learning-checkbox">
+                              <label for="machine-learning-checkbox">Machine Learning</label>
+                            </div>
+                            <div class="category-option" data-value="web3">
+                              <input type="checkbox" id="web3-checkbox">
+                              <label for="web3-checkbox">Web3 & DeFi</label>
+                            </div>
+                            <div class="category-option" data-value="quantum">
+                              <input type="checkbox" id="quantum-checkbox">
+                              <label for="quantum-checkbox">Quantum Computing</label>
+                            </div>
+                            <div class="category-option" data-value="robotics">
+                              <input type="checkbox" id="robotics-checkbox">
+                              <label for="robotics-checkbox">Robotics & Automation</label>
+                            </div>
+                            <div class="category-option" data-value="fintech">
+                              <input type="checkbox" id="fintech-checkbox">
+                              <label for="fintech-checkbox">FinTech</label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="control-group">
+                        <label for="timeline-filter">Timeline:</label>
+                        <select id="timeline-filter" class="tech-select">
+                          <option value="24h">Last 24 Hours</option>
+                          <option value="48h" selected>Last 48 Hours</option>
+                          <option value="1w">Last Week</option>
+                          <option value="1m">Last Month</option>
+                        </select>
+                      </div>
+
+                      <div class="control-group">
+                        <label for="content-filter">Content Type:</label>
+                        <select id="content-filter" class="tech-select">
+                          <option value="all" selected>All Content</option>
+                          <option value="news">News Articles</option>
+                          <option value="youtube">YouTube Videos</option>
+                          <option value="linkedin">LinkedIn News & Courses</option>
+                          <option value="github">GitHub Projects</option>
+                          <option value="research">Research Papers</option>
+                          <option value="books">Books</option>
+                        </select>
+                      </div>
+
+                      <button id="fetch-content-btn" class="fetch-btn">Fetch Latest Content</button>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loading-state" class="loading-container" style="display: none;">
+                      <div class="loading-spinner"></div>
+                      <p>Fetching and analyzing content...</p>
+                    </div>
+
+                    <!-- Content Display -->
+                    <div id="content-container" class="content-grid">
+                      <!-- Content cards will be dynamically added here -->
+                    </div>
+
+                    <!-- No Content State -->
+                    <div id="no-content" class="no-content" style="display: none;">
+                      <div class="no-content-icon">📰</div>
+                      <h3>No content found</h3>
+                      <p>Try adjusting your filters or selecting a different category</p>
+                    </div>
+                  </div>
+                </section>
+                <section id="section-premium" class="spa-section">
+                  <h2 style="font-size:2.5rem; font-weight:800; text-align:center; margin-bottom:8px;">Upgrade to Premium</h2>
+                  <div style="text-align:center; color:#555; font-size:1.15rem; margin-bottom:18px;">Enjoy an enhanced experience, exclusive creator tools, top-tier verification and security.<br>(For organizations, <a href="#" style="color:#1d9bf0; text-decoration:underline;">sign up here</a>)</div>
+                  <div style="display:flex; justify-content:center; gap:12px; margin-bottom:32px;">
+                    <button id="billing-annual" class="billing-toggle active" style="background:#f5f8fa; border:none; border-radius:16px; padding:8px 22px; font-weight:500; cursor:pointer;">Annual <span style='background:#d1fae5; color:#059669; font-size:0.9em; border-radius:8px; padding:2px 8px; margin-left:6px;'>Best Value</span></button>
+                    <button id="billing-monthly" class="billing-toggle" style="background:#f5f8fa; border:none; border-radius:16px; padding:8px 22px; font-weight:500; cursor:pointer;">Monthly</button>
+                  </div>
+                  <div id="premium-step-container">
+                    <div class="subscription-plans" style="display: flex; gap: 32px; justify-content: center; margin-top: 32px; flex-wrap:wrap;">
+                      <div class="plan-card" data-plan="Basic" style="background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 32px 28px; width: 290px; text-align: left; border:2px solid #e6ecf0; position:relative;">
+                        <div style="display:flex; align-items:center; justify-content:space-between;">
+                          <h3 style="margin-bottom: 8px; font-size:1.3rem;">Basic</h3>
+                          <span class="plan-radio" style="width:24px; height:24px; border:2px solid #1d9bf0; border-radius:50%; display:inline-block; position:relative; cursor:pointer;"></span>
+                        </div>
+                        <div class="plan-price" style="font-size: 2rem; font-weight: bold; color: #1d9bf0; margin-bottom: 2px;">₹<span class="price-main">141.67</span> <span style='font-size:1rem; color:#222;'>/ month</span></div>
+                        <div style="font-size:1rem; color:#666; margin-bottom:6px;">₹1,700 billed annually <span style='background:#d1fae5; color:#059669; font-size:0.9em; border-radius:8px; padding:2px 8px; margin-left:6px;'>SAVE 16%</span></div>
+                        <ul style="list-style: none; padding: 0; margin: 18px 0 0 0; color: #222; font-size: 15px;">
+                          <li>✓ Small reply boost</li>
+                          <li>✓ Bookmark folders</li>
+                          <li>✓ Highlights tab</li>
+                          <li>✓ Edit post</li>
+                          <li>✓ Longer posts</li>
+                        </ul>
+                      </div>
+                      <div class="plan-card" data-plan="Premium" style="background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.12); padding: 32px 28px; width: 290px; text-align: left; border:2px solid #e6ecf0; position:relative;">
+                        <div style="display:flex; align-items:center; justify-content:space-between;">
+                          <h3 style="margin-bottom: 8px; font-size:1.3rem;">Premium</h3>
+                          <span class="plan-radio" style="width:24px; height:24px; border:2px solid #1d9bf0; border-radius:50%; display:inline-block; position:relative; cursor:pointer;"></span>
+                        </div>
+                        <div class="plan-price" style="font-size: 2rem; font-weight: bold; color: #1d9bf0; margin-bottom: 2px;">₹<span class="price-main">356</span> <span style='font-size:1rem; color:#222;'>/ month</span></div>
+                        <div style="font-size:1rem; color:#666; margin-bottom:6px;">₹4,272 billed annually <span style='background:#d1fae5; color:#059669; font-size:0.9em; border-radius:8px; padding:2px 8px; margin-left:6px;'>SAVE 16%</span></div>
+                        <ul style="list-style: none; padding: 0; margin: 18px 0 0 0; color: #222; font-size: 15px;">
+                          <li>✓ Everything in Basic, and</li>
+                          <li>✓ Half Ads in For You and Following</li>
+                          <li>✓ Larger reply boost</li>
+                          <li>✓ Get paid to post</li>
+                          <li>✓ Checkmark</li>
+                          <li>✓ Grok with increased limits</li>
+                          <li>✓ X Pro, Analytics, Media Studio</li>
+                          <li>✓ Creator Subscriptions</li>
+                        </ul>
+                      </div>
+                      <div class="plan-card" data-plan="Premium+" style="background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.12); padding: 32px 28px; width: 290px; text-align: left; border:2px solid #e6ecf0; position:relative;">
+                        <div style="display:flex; align-items:center; justify-content:space-between;">
+                          <h3 style="margin-bottom: 8px; font-size:1.3rem;">Premium+</h3>
+                          <span class="plan-radio" style="width:24px; height:24px; border:2px solid #1d9bf0; border-radius:50%; display:inline-block; position:relative; cursor:pointer;"></span>
+                        </div>
+                        <div class="plan-price" style="font-size: 2rem; font-weight: bold; color: #1d9bf0; margin-bottom: 2px;">₹<span class="price-main">2,200</span> <span style='font-size:1rem; color:#222;'>/ month</span></div>
+                        <div style="font-size:1rem; color:#666; margin-bottom:6px;">₹26,400 billed annually <span style='background:#fef9c3; color:#b45309; font-size:0.9em; border-radius:8px; padding:2px 8px; margin-left:6px;'>SAVE 14%</span></div>
+                        <ul style="list-style: none; padding: 0; margin: 18px 0 0 0; color: #222; font-size: 15px;">
+                          <li>✓ Everything in Premium, and</li>
+                          <li>✓ Fully ad-free</li>
+                          <li>✓ Largest reply boost</li>
+                          <li>✓ Write Articles</li>
+                          <li>✓ Radar</li>
+                          <li style='margin-top:10px;'><b>SuperGrok</b></li>
+                          <li>Highest usage limits</li>
+                          <li>Unlock DeepSearch & Think</li>
+                          <li>Early access to new features</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <button id="subscribe-pay-btn" style="margin:40px auto 0 auto; display:block; background:#222; color:#fff; border:none; border-radius:32px; padding:18px 0; width:420px; font-size:1.25rem; font-weight:700; cursor:pointer;">Subscribe & Pay</button>
+                  </div>
+                  <div id="premium-next-step" style="display:none;"></div>
+                </section>
+                <section id="section-post" class="spa-section" style="display:none"> <h2>Post</h2> <p>Create and share your posts here.</p> </section>
+                <section id="section-story" class="spa-section" style="display:none">
+                  <!-- Stories Bar -->
+                  <div id="stories-bar">
+                    <div id="your-story" class="story-circle add-story">
+                      <span>+</span>
+                      <input type="file" id="story-upload" accept="image/*,video/*" style="display:none">
+                    </div>
+                    <div id="stories-list"></div>
+                  </div>
+                  <!-- Story Viewer Popup -->
+                  <div id="story-viewer" style="display:none;">
+                    <div id="story-viewer-content">
+                      <button id="close-story-viewer">&times;</button>
+                      <div id="story-media"></div>
+                    </div>
+                  </div>
+                  <h2>Story</h2>
+                  <p>View and share your stories here.</p>
+                </section>
+                <section id="section-message" class="spa-section" style="display:none"> <h2>Message</h2> <p>Check your messages and chat with others.</p> </section>
+                <section id="section-notifications" class="spa-section" style="display:none"> <h2>Notifications</h2> <p>See your latest notifications here.</p> </section>
+                <section id="section-settings" class="spa-section" style="display:none"> <h2>Settings</h2> <p>Manage your account and preferences.</p> </section>
+                <section id="section-profile" class="spa-section" style="display:none">
+                  <div style="max-width:900px; margin:0 auto;">
+                    <div style="display:flex; align-items:center; gap:40px; margin-top:40px;">
+                      <div>
+                        <img id=" " src="default-profile.jpg" alt="Profile" style="width:140px; height:140px; border-radius:50%; object-fit:cover; border:2px solid #ddd; cursor:pointer;">
+                      </div>
+                      <div style="flex:1;">
+                        <div style="display:flex; align-items:center; gap:18px; margin-bottom:10px;">
+                          <span id="profile-username" style="font-size:1.7rem; font-weight:600;">up_skill_hub</span>
+                          <button id="edit-profile-btn" style="background:#fff; color:#222; border:1px solid #ccc; border-radius:8px; padding:7px 18px; font-weight:600; cursor:pointer;">Edit Profile</button>
+                          <button style="background:#fff; color:#222; border:1px solid #ccc; border-radius:8px; padding:7px 18px; font-weight:600; cursor:pointer;">View archive</button>
+                          <span style="margin-left:10px; cursor:pointer; font-size:1.3rem;">&#9881;</span>
+                        </div>
+                        <div style="display:flex; gap:30px; margin-bottom:10px; font-size:1.1rem;">
+                          <span><b>0</b> posts</span>
+                          <span><b>23</b> followers</span>
+                          <span><b>137</b> following</span>
+                        </div>
+                        <div id="profile-name" style="font-weight:700;">NAVIN.S</div>
+                        <div id="profile-bio" style="white-space:pre-line; color:#888;">Write bio</div>
+                      </div>
+                    </div>
+                    <div style="margin-top:40px;">
+                      <div style="font-size:1.7rem; font-weight:700; text-align:center;">Share photos</div>
+                      <div style="color:#444; font-size:1.1rem; margin-bottom:10px; text-align:center;">When you share photos, they will appear on your profile.</div>
+                      <div style="text-align:center;">
+                        <button id="share-post-btn" style="background:#1d9bf0; color:#fff; font-weight:600; border:none; border-radius:8px; padding:12px 32px; font-size:1.1rem; cursor:pointer;">Share your post</button>
+                      </div>
+                    </div>
+                    <!-- Modal for creating a new post -->
+                    <div id="create-post-modal" style="display:none; position:fixed; z-index:2000; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+                      <div style="background:#fff; border-radius:18px; max-width:420px; width:90vw; margin:auto; box-shadow:0 2px 24px rgba(0,0,0,0.18); overflow:hidden; display:flex; flex-direction:column; align-items:center;">
+                        <div style="padding:32px 0 18px 0; text-align:center; font-size:1.3rem; font-weight:600;">Create new post</div>
+                        <div style="border-top:1px solid #eee; width:100%;"></div>
+                        <div style="padding:32px 0; text-align:center;">
+                          <div style="font-size:3rem; margin-bottom:12px;">
+                            <svg width="60" height="60" fill="none" stroke="#1d9bf0" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l2 2l4-4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M16 16h.01"/></svg>
+                          </div>
+                          <div style="font-size:1.1rem; color:#444; margin-bottom:18px;">Drag photos, videos, or audio here</div>
+                          <input type="file" id="post-file-input" accept="image/*,video/mp4,audio/mp3" style="display:none;" multiple>
+                          <button id="select-file-btn" style="background:#1d9bf0; color:#fff; font-weight:600; border:none; border-radius:8px; padding:10px 24px; font-size:1rem; cursor:pointer;">Select From Computer</button>
+                          <div id="selected-files-list" style="margin-top:10px; color:#1d9bf0; font-size:0.95rem;"></div>
+                          <textarea id="post-caption" placeholder="Write a caption..." style="width:90%; margin-top:18px; border-radius:8px; border:1px solid #ccc; padding:10px; resize:none;"></textarea>
+                          <div style="margin-top:18px; display:flex; gap:12px; justify-content:center;">
+                            <button id="create-post-btn" style="background:#1d9bf0; color:#fff; font-weight:600; border:none; border-radius:8px; padding:10px 24px; font-size:1rem; cursor:pointer;">Share Post</button>
+                            <button id="cancel-post-btn" style="background:#fff; color:#222; border:1px solid #ccc; border-radius:8px; padding:10px 24px; font-size:1rem; cursor:pointer;">Cancel</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Section to display posts -->
+                    <div id="profile-posts-section" style="margin-top:40px; max-width:700px; margin-left:auto; margin-right:auto;"></div>
+                    <div style="margin-top:40px; display:flex; justify-content:center; gap:40px; border-top:1px solid #eee; padding-top:20px;">
+                      <span style="font-weight:600; cursor:pointer;">POSTS</span>
+                      <span style="color:#888; cursor:pointer;">SAVED</span>
+                      <span style="color:#888; cursor:pointer;">TAGGED</span>
+                    </div>
+                  </div>
+                </section>
+                <section id="section-edit-profile" class="spa-section" style="display:none">
+                  <h2>Edit Profile</h2>
+                  <div class="profile-card" style="background:#f5f8fa; border-radius:18px; padding:24px 32px; max-width:600px; margin:0 auto 32px auto; display:flex; align-items:center; gap:24px;">
+                    <img src="icons/icons8-home-32.png" alt="Profile" style="width:72px; height:72px; border-radius:50%; object-fit:cover;">
+                    <div>
+                      <div style="font-size:1.3rem; font-weight:700;">up_skill_hub</div>
+                      <div style="color:#888; font-size:1.1rem;">NAVIN.S</div>
+                    </div>
+                    <button style="margin-left:auto; background:#1d9bf0; color:#fff; border:none; border-radius:8px; padding:10px 22px; font-weight:600; cursor:pointer;">Change photo</button>
+                  </div>
+                  <form id="edit-profile-form" style="max-width:600px; margin:0 auto;">
+                    <div style="margin-bottom:18px;">
+                      <b>Website</b><br>
+                      <input type="text" name="website" placeholder="Website" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin-top:6px;" disabled>
+                      <div style="color:#888; font-size:0.95rem;">Editing your links is only available on mobile. Visit the Instagram app and edit your profile to change the websites in your bio.</div>
+                    </div>
+                    <div style="margin-bottom:18px;">
+                      <b>Bio</b><br>
+                      <textarea name="bio" maxlength="150" rows="3" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin-top:6px;">I'm NAVIN.S\nCurrently I'm persuing B.TECH /IT IN MAHENDRA ENGINEERING COLLEGE</textarea>
+                      <div style="text-align:right; color:#888; font-size:0.95rem;"><span id="bio-count">0</span> / 150</div>
+                    </div>
+                    <div style="margin-bottom:18px;">
+                      <b>Gender</b><br>
+                      <select name="gender" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin-top:6px;">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                      </select>
+                      <div style="color:#888; font-size:0.95rem;">This won't be part of your public profile.</div>
+                    </div>
+                    <button type="submit" style="background:#1d9bf0; color:#fff; border:none; border-radius:8px; padding:12px 32px; font-weight:700; font-size:1.1rem; cursor:pointer; margin-top:12px;">Submit</button>
+                  </form>
+                </section>
+                <section id="section-logout" class="spa-section" style="display:none"> <h2>Logout</h2> <p>You have been logged out. See you next time!</p> </section>
+                <section id="section-more" class="spa-section" style="display:none"> <h2>More</h2> <p>Find more options and features here.</p> </section>
+            </div>
+        </main>
+        <!-- Right Sidebar: AI Chat Box -->
+        <aside class="rightbar">
+            <div class="chatbox">
+                <div class="chatbox-header">
+                    AI Chat
+                    <div class="chat-model-options" style="display:inline-block; margin-left:16px;">
+                        <button class="chat-model-btn" id="model-deepseek" title="Switch to DeepSeek AI" style="margin-right:6px;">DeepSeek</button>
+                        <button class="chat-model-btn" id="model-chatgpt" title="Switch to ChatGPT">ChatGPT</button>
+                    </div>
+                </div>
+                <div class="chatbox-messages">
+                    <div class="message ai"></div>
+                    <!-- User and AI messages will appear here -->
+                </div>
+                <div class="chatbox-input-area">
+                    <button class="voice-to-text-btn" title="Voice to Text" style="margin-right:8px; background: none; border: none; cursor: pointer;">
+                        <!-- Modern microphone SVG -->
+                        <svg width="22" height="22" fill="none" stroke="#1d9bf0" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><path d="M12 22v-4"/></svg>
+                    </button>
+                    <input type="file" class="chatbox-file-upload" title="Upload file" accept="image/*,video/*,.pdf,.doc,.docx,.txt" multiple style="display:none;" />
+                    <button class="file-upload-btn" title="Upload File" onclick="document.querySelector('.chatbox-file-upload').click();" style="margin-right:8px; background: none; border: none; cursor: pointer;">
+                        <!-- Modern paperclip SVG -->
+                        <svg width="22" height="22" fill="none" stroke="#1d9bf0" stroke-width="2" viewBox="0 0 24 24"><path d="M16.5 13.5V7a4.5 4.5 0 0 0-9 0v9a4.5 4.5 0 0 0 9 0V8.5"/></svg>
+                    </button>
+                    <input type="text" class="chatbox-input" placeholder="Type your message...">
+                    <button class="chatbox-send">Send</button>
+                </div>
+            </div>
+        </aside>
+        <!-- More Popup Menu -->
+        <div id="more-popup" style="display:none; position:fixed; left:80px; top:220px; z-index:2000; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,0.18); min-width:180px; padding:8px 0;">
+          <div id="more-settings" style="padding:12px 24px; cursor:pointer; font-size:1.08rem; color:#222;">Settings</div>
+          <div id="more-logout" style="padding:12px 24px; cursor:pointer; font-size:1.08rem; color:#f43f5e;">Logout</div>
+        </div>
+    </div>
+    <!-- Profile Photo Modal -->
+    <div id="profile-photo-modal" style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+      <div style="background:#fff; border-radius:18px; max-width:350px; width:90vw; margin:auto; box-shadow:0 2px 24px rgba(0,0,0,0.18); overflow:hidden;">
+        <div style="padding:32px 0 18px 0; text-align:center; font-size:1.5rem; font-weight:500;">Change profile photo</div>
+        <div style="border-top:1px solid #eee; border-bottom:1px solid #eee;">
+          <label for="profile-img-upload" style="display:block; padding:18px 0; color:#1d9bf0; font-weight:600; font-size:1.1rem; cursor:pointer;">Upload Photo</label>
+          <input type="file" id="profile-img-upload" accept="image/*" style="display:none;">
+          <div id="remove-photo-btn" style="padding:18px 0; color:#f43f5e; font-weight:600; font-size:1.1rem; text-align:center; cursor:pointer;">Remove current photo</div>
+        </div>
+        <div id="cancel-photo-modal" style="padding:18px 0; text-align:center; color:#222; font-size:1.1rem; cursor:pointer;">Cancel</div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+    window.playYouTubeVideo = playYouTubeVideo;
+    window.explainContent = explainContent;
+    window.shareContent = shareContent;
+    window.removeCategory = removeCategory;
+    window.resetInfiniteScroll = resetInfiniteScroll;
+    </script>
+    <script>
+    fetch('http://localhost:5000/api/github_trending')
+      .then(res => res.json())
+      .then(data => {
+        // Use data to populate your cards with real repo URLs
+      });
+    </script>
+</body>
+</html> 
